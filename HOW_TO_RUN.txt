@@ -1,0 +1,88 @@
+================================================================================
+  TO-DO LIST APP - HOW TO RUN
+================================================================================
+
+Project: Full-stack To-Do List App
+Backend : Node.js + Express REST API
+Frontend: Vanilla HTML/CSS/JS
+Storage : JSON file (tasks.json)
+
+================================================================================
+1. PREREQUISITES
+================================================================================
+Make sure you have Node.js installed on your machine.
+- Download: https://nodejs.org/
+- Verify installation:
+      node -v
+      npm -v
+
+================================================================================
+2. CLONE THE REPOSITORY
+================================================================================
+Open your terminal / command prompt and run:
+
+      git clone https://github.com/Princebhardwaj787/To-Do-List-App.git
+      cd To-Do-List-App
+
+================================================================================
+3. INSTALL DEPENDENCIES
+================================================================================
+Install the required Node.js packages (Express):
+
+      npm install
+
+This will create the node_modules folder and install Express.
+
+================================================================================
+4. RUN THE PROJECT
+================================================================================
+Start the server:
+
+      npm start
+
+Or run it directly with Node:
+
+      node server.js
+
+You should see a message confirming the server is running (e.g. on port 3000).
+
+================================================================================
+5. ACCESS THE APP
+================================================================================
+Open your web browser and go to:
+
+      http://localhost:3000
+
+Open index.html (or the main HTML file) to use the To-Do List App.
+You can add, view, complete, and delete tasks. All tasks are saved in
+tasks.json so your data persists between server restarts.
+
+================================================================================
+6. PROJECT FILES OVERVIEW
+================================================================================
+- server.js     : Express backend API (REST endpoints for tasks)
+- package.json  : Project metadata + start script + dependencies
+- package-lock.json : Locked dependency versions
+- index.html    : Main frontend page
+- app.html / about.html / contact.html : Additional frontend pages
+- app.js        : Frontend JavaScript logic
+- style.css     : Stylesheet
+- tasks.json    : JSON file storing your to-do items
+- .gitignore    : Ignores node_modules and temp files
+
+================================================================================
+7. STOP THE SERVER
+================================================================================
+Press Ctrl + C in the terminal where the server is running.
+
+================================================================================
+TROUBLESHOOTING
+================================================================================
+- "npm is not recognized"  -> Install Node.js and restart your terminal.
+- Port already in use      -> Change the port in server.js or close the
+                              other app using that port.
+- Tasks not saving         -> Make sure tasks.json exists and is writable.
+
+================================================================================
+END OF FILE
+================================================================================
