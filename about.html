@@ -1,0 +1,163 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>To-Do Task Manager — About</title>
+  <link rel="icon"
+    href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><text y=%22.9em%22 font-size=%2290%22>📝</text></svg>" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="style.css" />
+</head>
+
+<body>
+  <div class="orb orb-1"></div>
+  <div class="orb orb-2"></div>
+  <div class="orb orb-3"></div>
+
+  <nav class="navbar">
+    <a class="logo" href="index.html">📝 To<span>Do</span></a>
+    <ul class="nav-links">
+      <li><a href="index.html">Home</a></li>
+      <li><a href="app.html">The App</a></li>
+      <li><a href="about.html" class="active">About</a></li>
+      <li><a href="contact.html">Contact</a></li>
+    </ul>
+    <a href="app.html" class="nav-cta">Open App →</a>
+  </nav>
+
+  <main class="page">
+    <h1 class="page-title">About this <span class="gradient-text">project</span></h1>
+    <p class="page-sub">What it is, how it's built, and why.</p>
+
+    <section class="about-card">
+      <h2>🎯 The Project</h2>
+      <p>
+        The To-Do Task Manager is a full-stack web application for managing
+        daily tasks. It was built as a college mini-project to demonstrate the
+        complete flow of a modern web app: a browser front end talking to a
+        REST API back end, which stores data on a server.
+      </p>
+    </section>
+
+    <section class="about-card">
+      <h2>🏗️ Architecture</h2>
+      <div class="arch-flow">
+        <div class="arch-box">Browser<br /><small>HTML · CSS · JavaScript</small></div>
+        <div class="arch-arrow">⇄ fetch() / JSON</div>
+        <div class="arch-box">Express Server<br /><small>Node.js · REST API</small></div>
+        <div class="arch-arrow">⇄ read / write</div>
+        <div class="arch-box">tasks.json<br /><small>File storage</small></div>
+      </div>
+      <p>
+        The front end (app.html + app.js) renders the interface and talks to
+        the server with <code>fetch()</code>. The back end (server.js) exposes a
+        REST API at <code>/api/tasks</code> and persists every change to a JSON
+        file on disk, so tasks survive refreshes and server restarts.
+      </p>
+    </section>
+
+    <section class="about-card">
+      <h2>🛠️ Technology Stack</h2>
+      <table class="tech-table">
+        <tr>
+          <th>Layer</th>
+          <th>Technology</th>
+          <th>Purpose</th>
+        </tr>
+        <tr>
+          <td>Front end</td>
+          <td>HTML5, CSS3, JavaScript</td>
+          <td>Interface, styling, DOM logic</td>
+        </tr>
+        <tr>
+          <td>Back end</td>
+          <td>Node.js + Express</td>
+          <td>REST API and static file serving</td>
+        </tr>
+        <tr>
+          <td>Storage</td>
+          <td>JSON file (fs module)</td>
+          <td>Simple, dependency-free persistence</td>
+        </tr>
+        <tr>
+          <td>Styling</td>
+          <td>Custom CSS</td>
+          <td>Dark glassmorphism theme</td>
+        </tr>
+      </table>
+    </section>
+
+    <section class="about-card">
+      <h2>🔗 REST API</h2>
+      <table class="tech-table">
+        <tr>
+          <th>Method</th>
+          <th>Endpoint</th>
+          <th>Action</th>
+        </tr>
+        <tr>
+          <td><span class="pill get">GET</span></td>
+          <td>/api/tasks</td>
+          <td>List all tasks</td>
+        </tr>
+        <tr>
+          <td><span class="pill post">POST</span></td>
+          <td>/api/tasks</td>
+          <td>Create a task</td>
+        </tr>
+        <tr>
+          <td><span class="pill put">PUT</span></td>
+          <td>/api/tasks/:id</td>
+          <td>Update text / toggle done</td>
+        </tr>
+        <tr>
+          <td><span class="pill del">DELETE</span></td>
+          <td>/api/tasks/:id</td>
+          <td>Delete a task</td>
+        </tr>
+      </table>
+    </section>
+
+    <section class="about-card">
+      <h2>✨ Key Features</h2>
+      <ul class="feature-list">
+        <li>➕ Add tasks instantly</li>
+        <li>✅ Mark tasks complete with custom checkboxes</li>
+        <li>✏️ Double-click to edit task text inline</li>
+        <li>🔍 Live search across all tasks</li>
+        <li>🗂️ Filter by All / Active / Completed</li>
+        <li>📊 Live progress bar and completion counter</li>
+        <li>🧹 Clear all completed tasks at once</li>
+        <li>💾 Automatic persistence on the server</li>
+      </ul>
+    </section>
+
+    <section class="about-card">
+      <h2>🚀 Future Scope</h2>
+      <ul class="feature-list">
+        <li>👤 User accounts with JWT authentication</li>
+        <li>📅 Due dates, priorities and task categories</li>
+        <li>🗄️ Replace JSON file storage with PostgreSQL or MongoDB</li>
+        <li>📱 Responsive mobile app / progressive web app</li>
+        <li>🔄 Drag-and-drop task reordering</li>
+      </ul>
+    </section>
+
+    <div class="about-cta">
+      <a href="app.html" class="btn btn-primary">Try the App →</a>
+    </div>
+  </main>
+
+  <footer class="site-footer">
+    <p>📝 To-Do Task Manager — built with Node.js, Express &amp; vanilla JavaScript</p>
+    <p class="footer-links">
+      <a href="index.html">Home</a> · <a href="app.html">App</a> ·
+      <a href="about.html">About</a> · <a href="contact.html">Contact</a>
+    </p>
+  </footer>
+</body>
+
+</html>

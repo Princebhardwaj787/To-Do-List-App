@@ -1,0 +1,680 @@
+<html xmlns:o="urn:schemas-microsoft-com:office:office" xmlns:w="urn:schemas-microsoft-com:office:word" xmlns="http://www.w3.org/TR/REC-html40">
+<head>
+<meta charset="utf-8">
+<title>Project Report - To-Do Task Manager</title>
+<!--[if gte mso 9]><xml><w:WordDocument><w:View>Print</w:View></w:WordDocument></xml><![endif]-->
+<style>
+body { font-family: 'Times New Roman', serif; font-size: 12pt; line-height: 1.5; }
+h1 { font-size: 16pt; text-align: center; page-break-before: always; }
+h2 { font-size: 14pt; }
+h3 { font-size: 12.5pt; }
+table { border-collapse: collapse; width: 100%; font-size: 11pt; }
+th, td { border: 1px solid #000; padding: 6px 8px; text-align: left; vertical-align: top; }
+th { background: #eee; }
+pre { font-family: Consolas, monospace; font-size: 10pt; background: #f5f5f5; border: 1px solid #ddd; padding: 10px; white-space: pre-wrap; }
+.center { text-align: center; }
+.pagebreak { page-break-before: always; }
+</style>
+</head>
+<body>
+
+<!-- ================= TITLE PAGE ================= -->
+<p class="center"><b>Department of Computer Science &amp; Engineering</b></p>
+<p class="center"><b>&amp;</b></p>
+<p class="center"><b>PROJECT FILE</b></p>
+<br>
+<p class="center"><b>TITLE OF PROJECT:</b></p>
+<p class="center"><b>To-Do Task Manager: A Full-Stack Task Tracking Web Application</b></p>
+<br><br>
+<p class="center"><b>FACULTY GUIDE:</b></p>
+<p class="center">Name: Ms Navreet Kaur</p>
+<p class="center">Designation: Assistant Professor</p>
+<br><br>
+<p class="center"><b>STUDENT:</b></p>
+<p class="center"><b>Daksh</b></p>
+<p class="center">Roll No: 2554671</p>
+<p class="center">B.Tech CSE, Section C</p>
+<br><br>
+<p class="center"><b>Chandigarh Engineering College</b></p>
+<p class="center"><b>Chandigarh Group of Colleges</b></p>
+<p class="center"><b>Landran, Mohali-140307</b></p>
+
+<!-- ================= CERTIFICATE ================= -->
+<h1>CERTIFICATE</h1>
+<p>I hereby certify that the work which is being presented in the B.Tech. Major Project Report entitled &ldquo;<b>To-Do Task Manager: A Full-Stack Task Tracking Web Application</b>&rdquo;, in partial fulfillment of the requirements for the award of the Bachelor of Technology in Computer Science &amp; Engineering and submitted to the Department of Computer Science &amp; Engineering of CGC- College of Engineering Landran, Mohali Punjab is an authentic record of my own work carried out during a period from 25 May 2026 to 12 June 2026 under the supervision of Ms Navreet Kaur, Department of CSE.</p>
+<br>
+<p>Signature of Student</p>
+<p><b>Daksh (2554671)</b></p>
+<br>
+<p>This is to certify that the above statement made by the student is correct to the best of my knowledge.</p>
+<br>
+<p>Signature of Supervisor(s)</p>
+<p>Date: __________ &nbsp;&nbsp;&nbsp; Name &amp; Designation: Ms Navreet Kaur<br>Assistant Professor</p>
+<br><br>
+<p>Head of Department of Computer Science &amp; Engineering</p>
+<p><b>Prof. Sukhpreet Kaur</b></p>
+
+<!-- ================= ACKNOWLEDGEMENT ================= -->
+<h1>ACKNOWLEDGEMENT</h1>
+<p>I would like to place on record my deep sense of gratitude to Prof. Sukhpreet Kaur, HOD-Dept. Computer Science &amp; Engineering, CGC- College of Engineering Landran, Mohali, India for his generous guidance, help and useful suggestions.</p>
+<p>I express my sincere gratitude to Prof. Navreet Kaur, Dept. Computer Science &amp; Engineering, CGC- College of Engineering Landran, Mohali, India, for her stimulating guidance, continuous encouragement and supervision throughout the course of present work.</p>
+<br>
+<p>Signature of Student</p>
+<p><b>Daksh (2554671)</b></p>
+
+<!-- ================= ABSTRACT ================= -->
+<h1>ABSTRACT</h1>
+<p>Managing daily tasks is a basic requirement of personal productivity, yet many people still rely on memory, paper notes or loosely maintained lists. This project presents the <b>To-Do Task Manager</b>, a full-stack web application that lets users create, organise, search, edit and complete their daily tasks through a modern, responsive and visually attractive interface.</p>
+<p>The system follows a three-tier architecture. The front end is a multi-page website built with HTML5, CSS3 and vanilla JavaScript, presented in a glassmorphism-styled dark theme, comprising a landing page, the task application, a documentation page and a contact page. The back end is a RESTful API developed with Node.js and Express.js, and data is persisted in a JSON file on the server, which removes the need for any external database installation. Core functionality includes task creation, completion toggling, inline editing and deletion, live search, All/Active/Done filters, a progress bar with completion statistics and a bulk clear-completed action. Every change made in the browser is sent to the server as JSON over HTTP and is written to storage immediately, so tasks survive page refreshes and server restarts.</p>
+<p>Input is validated on the server, every operation returns an appropriate HTTP status code (201, 400, 404 or 204), and the application was verified by an automated browser test that exercised adding, editing, filtering, searching, clearing and deleting tasks end to end. The report describes the objectives, design, implementation and testing of the system and concludes with its limitations and possible future enhancements.</p>
+<br>
+<p><b>Keywords:</b> To-do list, task manager, Node.js, Express.js, REST API, JSON storage, full-stack web application.</p>
+
+<!-- ================= TOC ================= -->
+<h1>TABLE OF CONTENTS</h1>
+<table>
+<tr><th>Chapter / Section</th><th>Page No</th></tr>
+<tr><td>Chapter 1: INTRODUCTION</td><td>1</td></tr>
+<tr><td>&nbsp;&nbsp;1.1 General</td><td>1</td></tr>
+<tr><td>&nbsp;&nbsp;1.2 Background and Motivation</td><td>1</td></tr>
+<tr><td>&nbsp;&nbsp;1.3 Scope of the Project</td><td>1</td></tr>
+<tr><td>&nbsp;&nbsp;1.4 Technology Stack</td><td>2</td></tr>
+<tr><td>&nbsp;&nbsp;1.5 Organisation of the Report</td><td>2</td></tr>
+<tr><td>Chapter 2: LITERATURE SURVEY</td><td>3</td></tr>
+<tr><td>&nbsp;&nbsp;2.1 General</td><td>3</td></tr>
+<tr><td>&nbsp;&nbsp;2.2 Existing Approaches to Task Management</td><td>3</td></tr>
+<tr><td>&nbsp;&nbsp;2.3 Review of Enabling Technologies</td><td>3</td></tr>
+<tr><td>&nbsp;&nbsp;2.4 Research Gap</td><td>4</td></tr>
+<tr><td>Chapter 3: PRESENT WORK</td><td>5</td></tr>
+<tr><td>&nbsp;&nbsp;3.1 General</td><td>5</td></tr>
+<tr><td>&nbsp;&nbsp;3.2 Objectives</td><td>5</td></tr>
+<tr><td>&nbsp;&nbsp;3.3 Problem Formulation</td><td>5</td></tr>
+<tr><td>&nbsp;&nbsp;3.4 Requirement Analysis</td><td>6</td></tr>
+<tr><td>&nbsp;&nbsp;3.5 System Design</td><td>6</td></tr>
+<tr><td>&nbsp;&nbsp;3.6 Methodology</td><td>8</td></tr>
+<tr><td>&nbsp;&nbsp;3.7 Implementation</td><td>9</td></tr>
+<tr><td>Chapter 4: RESULT &amp; DISCUSSION</td><td>14</td></tr>
+<tr><td>&nbsp;&nbsp;4.1 General</td><td>14</td></tr>
+<tr><td>&nbsp;&nbsp;4.2 Experimental Setup</td><td>14</td></tr>
+<tr><td>&nbsp;&nbsp;4.3 Testing Strategy</td><td>14</td></tr>
+<tr><td>&nbsp;&nbsp;4.4 Test Results</td><td>15</td></tr>
+<tr><td>&nbsp;&nbsp;4.5 User Interface Results</td><td>15</td></tr>
+<tr><td>&nbsp;&nbsp;4.6 Discussion</td><td>15</td></tr>
+<tr><td>Chapter 5: CONCLUSION &amp; FUTURE SCOPE</td><td>16</td></tr>
+<tr><td>&nbsp;&nbsp;5.1 Conclusion</td><td>16</td></tr>
+<tr><td>&nbsp;&nbsp;5.2 Future Scope</td><td>16</td></tr>
+<tr><td>References</td><td>17</td></tr>
+<tr><td>Appendix A: INSTALLATION AND EXECUTION GUIDE</td><td>18</td></tr>
+<tr><td>Appendix B: SAMPLE API REQUESTS AND RESPONSES</td><td>19</td></tr>
+<tr><td>Appendix C: REQUIREMENTS TRACEABILITY</td><td>20</td></tr>
+</table>
+<br>
+<table>
+<tr><th colspan="2">List of Tables</th></tr>
+<tr><td>Table 1.1 Technology stack of the To-Do Task Manager</td><td>2</td></tr>
+<tr><td>Table 2.1 Comparison of task-management approaches</td><td>3</td></tr>
+<tr><td>Table 3.1 Functional requirements</td><td>6</td></tr>
+<tr><td>Table 3.2 Non-functional requirements</td><td>6</td></tr>
+<tr><td>Table 3.3 Structure of a task record</td><td>7</td></tr>
+<tr><td>Table 3.4 REST API endpoints</td><td>8</td></tr>
+<tr><td>Table 4.1 Development and testing environment</td><td>14</td></tr>
+<tr><td>Table 4.2 Test cases and required behaviour</td><td>15</td></tr>
+<tr><td>Table A.1 Configuration of the server</td><td>18</td></tr>
+<tr><td>Table B.1 HTTP status codes returned by the API</td><td>19</td></tr>
+<tr><td>Table C.1 Traceability of functional requirements</td><td>20</td></tr>
+<tr><td>Table C.2 Traceability of project objectives</td><td>20</td></tr>
+</table>
+<br>
+<table>
+<tr><th colspan="2">List of Figures</th></tr>
+<tr><td>Figure 1.1 Layered technology stack</td><td>2</td></tr>
+<tr><td>Figure 3.1 System architecture of the To-Do Task Manager</td><td>6</td></tr>
+<tr><td>Figure 3.2 Website page structure</td><td>7</td></tr>
+<tr><td>Figure 3.3 Request flow for a task update</td><td>7</td></tr>
+</table>
+<br>
+<table>
+<tr><th colspan="2">ABBREVIATIONS / ACRONYMS</th></tr>
+<tr><td width="30%"><b>API</b></td><td>Application Programming Interface</td></tr>
+<tr><td><b>CDN</b></td><td>Content Delivery Network</td></tr>
+<tr><td><b>CRUD</b></td><td>Create, Read, Update, Delete</td></tr>
+<tr><td><b>CSS</b></td><td>Cascading Style Sheets</td></tr>
+<tr><td><b>DOM</b></td><td>Document Object Model</td></tr>
+<tr><td><b>HTML</b></td><td>Hypertext Markup Language</td></tr>
+<tr><td><b>HTTP</b></td><td>Hypertext Transfer Protocol</td></tr>
+<tr><td><b>JSON</b></td><td>JavaScript Object Notation</td></tr>
+<tr><td><b>npm</b></td><td>Node Package Manager</td></tr>
+<tr><td><b>REST</b></td><td>Representational State Transfer</td></tr>
+<tr><td><b>SPA</b></td><td>Single-Page Application</td></tr>
+<tr><td><b>UI</b></td><td>User Interface</td></tr>
+<tr><td><b>UUID</b></td><td>Universally Unique Identifier</td></tr>
+<tr><td><b>XSS</b></td><td>Cross-Site Scripting</td></tr>
+</table>
+
+<!-- ================= CHAPTER 1 ================= -->
+<h1>CHAPTER 1<br>INTRODUCTION</h1>
+
+<h2>1.1 General</h2>
+<p>Personal productivity begins with a simple question: what needs to be done today? Answering it needs a reliable place to record every task, a sensible way of marking progress, and a means of reviewing what has been accomplished. Memory, paper notes and loose spreadsheets satisfy the first requirement only partly and offer little help with the others.</p>
+<p>The To-Do Task Manager is a full-stack web application developed to meet this need. A user can add tasks with a single input box, mark them complete with a click, rename them by double-clicking, search the list instantly, filter between all, active and completed tasks, and watch a progress bar that summarises the day. The application uses vanilla JavaScript on the client, Express.js on the server and a JSON file for persistent storage, and it presents everything in a modern glassmorphism-styled dark theme across a four-page website.</p>
+
+<h2>1.2 Background and Motivation</h2>
+<p>Digital life has multiplied the number of small commitments a person must remember, but the tools for recording them are often inconvenient. Commercial to-do services require accounts, hide basic features behind subscriptions, or store the user&rsquo;s data on remote servers with little transparency.</p>
+<p>The motivation for this project was twofold. The first aim was to build a practical, self-hostable tool in which the user keeps control of the data and the deployment. The second was to gain hands-on experience of the complete life cycle of a modern web application: requirement analysis, design of a RESTful API, front-end development, responsive interface design and automated testing. A to-do list suits this purpose well because it involves every common web-application concern &mdash; forms, events, persistence, HTTP methods and status codes &mdash; while remaining small enough to be built and tested thoroughly.</p>
+
+<h2>1.3 Scope of the Project</h2>
+<p>The system covers task creation, completion, inline editing and deletion, live search, All/Active/Done filtering, a progress bar with completion statistics, bulk clearing of completed tasks, a landing page with feature descriptions, an About page documenting the architecture, and a contact page. User accounts, authentication, due dates, priorities, notifications, mobile applications and cloud synchronisation are outside the scope of the present work.</p>
+
+<h2>1.4 Technology Stack</h2>
+<p>Table 1.1 summarises the technologies used and the role each plays, and Figure 1.1 shows how they are arranged in layers.</p>
+<p><b>Table 1.1: Technology stack of the To-Do Task Manager</b></p>
+<table>
+<tr><th>Layer</th><th>Technology</th><th>Purpose</th></tr>
+<tr><td>Front end</td><td>HTML5, CSS3, JavaScript (ES6)</td><td>Multi-page interface, DOM rendering, fetch-based API calls</td></tr>
+<tr><td>Styling</td><td>Custom CSS, Google Fonts (Inter)</td><td>Dark glassmorphism theme, responsive layout, animations</td></tr>
+<tr><td>Back end</td><td>Node.js 18+, Express.js</td><td>RESTful API, routing and middleware pipeline</td></tr>
+<tr><td>Storage</td><td>JSON file via the fs module</td><td>Simple, dependency-free persistence</td></tr>
+<tr><td>Tooling</td><td>npm, Playwright (browser tests)</td><td>Dependency management and automated verification</td></tr>
+</table>
+<p class="center"><i>Figure 1.1: Layered technology stack &mdash; Browser (HTML/CSS/JS) &rarr; Express API &rarr; tasks.json</i></p>
+
+<h2>1.5 Organisation of the Report</h2>
+<p>Chapter 2 reviews existing approaches to task management and the technologies selected for this project. Chapter 3 describes the present work: objectives, problem formulation, requirements, system design, methodology and implementation with representative code. Chapter 4 presents the testing strategy, the test cases verified and a discussion of the results. Chapter 5 concludes the report and suggests directions for future work, followed by the references.</p>
+
+<!-- ================= CHAPTER 2 ================= -->
+<h1>CHAPTER 2<br>LITERATURE SURVEY</h1>
+
+<h2>2.1 General</h2>
+<p>This chapter surveys the approaches people currently use to manage tasks, the web technologies selected for this project, and the gap that the To-Do Task Manager is intended to fill.</p>
+
+<h2>2.2 Existing Approaches to Task Management</h2>
+<p>Task tracking is commonly done in four ways, compared in Table 2.1. Each has strengths, but few combine user-controlled data, offline independence, a clean interface and a transparent implementation in a single lightweight tool.</p>
+<p><b>Table 2.1: Comparison of task-management approaches</b></p>
+<table>
+<tr><th>Approach</th><th>Strengths</th><th>Limitations</th></tr>
+<tr><td>Paper notes</td><td>No technology needed; quick to start</td><td>Easily lost; no search or summaries; no reminders</td></tr>
+<tr><td>Spreadsheets</td><td>Flexible; user-defined structure</td><td>Awkward on mobile; no progress visuals; manual formatting</td></tr>
+<tr><td>Commercial to-do apps</td><td>Polished interface; cloud sync; reminders</td><td>Account required; data held by the vendor; premium features locked behind subscriptions</td></tr>
+<tr><td>Sticky-note desktop tools</td><td>Always visible on the desktop</td><td>No history, search or statistics; not accessible from other devices</td></tr>
+<tr><td><b>To-Do Task Manager</b></td><td>Self-hosted; no account; search, filters, editing and progress tracking in one place; transparent JSON storage</td><td>Single user; manual entry only (see Section 5.2)</td></tr>
+</table>
+
+<h2>2.3 Review of Enabling Technologies</h2>
+<h3>2.3.1 HTML, CSS and the Document Object Model</h3>
+<p>HTML provides the structure of a web page, and CSS controls its presentation. The DOM is the live object model the browser builds from the HTML; JavaScript reads and modifies it to update the page without reloading. The interface here is rendered by creating elements (list items, checkboxes, buttons) in JavaScript and appending them to the list container, so the display is always a direct function of the stored data.</p>
+<h3>2.3.2 Node.js and Express</h3>
+<p>Node.js executes JavaScript outside the browser, and Express is a minimal web framework for it, built around middleware: functions that inspect or modify a request before it reaches a route handler. Two middleware lines are enough to serve the whole application: <code>express.json()</code> parses request bodies and <code>express.static()</code> serves the HTML, CSS and script files. Route handlers are attached to HTTP methods on a path, which maps naturally onto REST resources.</p>
+<h3>2.3.3 JSON as a Data Format and Data Store</h3>
+<p>JSON (JavaScript Object Notation) is a lightweight, human-readable text format for structured data, and it is the native data format of the web: browsers send it with <code>fetch()</code> and consume it directly in JavaScript. For a single-user application the same format also serves as the database &mdash; an array of task objects written to disk with the Node.js <code>fs</code> module. This removes any database installation step while keeping the persistence layer isolated behind two small functions, so it can later be replaced by PostgreSQL or MongoDB without touching the routes.</p>
+<h3>2.3.4 The fetch API and REST</h3>
+<p>The Fetch API is the browser&rsquo;s built-in way to make HTTP requests, returning promises that fit naturally with <code>async/await</code>. The API follows the REST architectural style described by Fielding [1]: HTTP methods express operations on the <code>/api/tasks</code> resource (GET to read, POST to create, PUT to update, DELETE to remove), requests are stateless, and each outcome is reported with a meaningful status code.</p>
+
+<h2>2.4 Research Gap</h2>
+<p>The survey shows that most users must choose between inconvenient unstructured tools and convenient services that demand accounts and store data remotely. A small, well-structured, self-hosted application that demonstrates the full client&ndash;server flow with a transparent data store is a useful alternative and an instructive engineering exercise. The To-Do Task Manager is designed to fill this gap.</p>
+
+<!-- ================= CHAPTER 3 ================= -->
+<h1>CHAPTER 3<br>PRESENT WORK</h1>
+
+<h2>3.1 General</h2>
+<p>This chapter presents the work carried out: the objectives and formal problem statement, the requirements, the architecture and data design, the development methodology and the implementation of the main modules. Code listings are representative excerpts of the actual modules and are abbreviated for readability.</p>
+
+<h2>3.2 Objectives</h2>
+<ul>
+<li>To design and develop a multi-page full-stack web application for recording and managing daily tasks.</li>
+<li>To implement a RESTful API with correct HTTP methods and status codes.</li>
+<li>To provide complete task CRUD: create, complete, rename and delete.</li>
+<li>To support live search and All/Active/Done filtering.</li>
+<li>To present a live progress bar and completion statistics.</li>
+<li>To persist tasks reliably in a JSON data file on the server.</li>
+<li>To deliver a responsive dark glassmorphism interface for desktop, tablet and mobile.</li>
+<li>To verify behaviour with an automated browser test of every feature.</li>
+</ul>
+
+<h2>3.3 Problem Formulation</h2>
+<p>Let T be the set of stored tasks. Each task t is a tuple (id, text, done). The system must satisfy three groups of conditions. <b>Integrity:</b> every stored task must have non-empty text after trimming and a unique integer id; a task with empty text is rejected with HTTP 400. <b>Consistency:</b> every read, update and delete operates on the current contents of the store, and every successful mutation is written back to disk before the response is sent, so a restart never loses an acknowledged change. <b>Statistics:</b> for the task set the system must compute the completion count and share:</p>
+<p class="center">done(T) = | { t &isin; T : t.done = true } |</p>
+<p class="center">progress = done(T) / |T| &times; 100 %</p>
+<p>The problem is therefore to build a web application that enforces these conditions while remaining responsive, attractive and easy to use.</p>
+
+<h2>3.4 Requirement Analysis</h2>
+<h3>3.4.1 Functional Requirements</h3>
+<p><b>Table 3.1: Functional requirements</b></p>
+<table>
+<tr><th>ID</th><th>Requirement</th></tr>
+<tr><td>FR1</td><td>A user can add a task by typing text and submitting the form; empty text is rejected.</td></tr>
+<tr><td>FR2</td><td>A user can see all tasks with their completion state after the page loads.</td></tr>
+<tr><td>FR3</td><td>A user can mark a task done or not done with its checkbox.</td></tr>
+<tr><td>FR4</td><td>A user can rename a task by double-clicking its text and confirming with Enter; Escape cancels.</td></tr>
+<tr><td>FR5</td><td>A user can delete a task with its delete button.</td></tr>
+<tr><td>FR6</td><td>A user can search tasks live as text is typed into the search box.</td></tr>
+<tr><td>FR7</td><td>A user can filter the list between All, Active and Completed views.</td></tr>
+<tr><td>FR8</td><td>The interface shows the count of completed tasks, a progress bar and an empty-state message.</td></tr>
+<tr><td>FR9</td><td>A user can delete all completed tasks with a single action.</td></tr>
+<tr><td>FR10</td><td>Tasks persist on the server and are still present after a page refresh or server restart.</td></tr>
+</table>
+
+<h3>3.4.2 Non-Functional Requirements</h3>
+<p><b>Table 3.2: Non-functional requirements</b></p>
+<table>
+<tr><th>Attribute</th><th>Requirement</th></tr>
+<tr><td>Usability</td><td>Add, complete, edit and delete achievable in one or two interactions; visible empty states.</td></tr>
+<tr><td>Performance</td><td>Instant client-side filtering and searching; only one HTTP request per mutation.</td></tr>
+<tr><td>Reliability</td><td>Consistent HTTP status codes (201, 400, 404, 204) and JSON error bodies.</td></tr>
+<tr><td>Maintainability</td><td>Small single-purpose functions; UI state kept separate from server data; storage isolated behind two helpers.</td></tr>
+<tr><td>Portability</td><td>Runs on any operating system supporting Node.js 18+; one npm dependency.</td></tr>
+<tr><td>Design</td><td>Responsive dark glassmorphism theme consistent across all four pages.</td></tr>
+</table>
+
+<h2>3.5 System Design</h2>
+<h3>3.5.1 Architecture</h3>
+<p>The application follows a three-tier client&ndash;server architecture, shown in Figure 3.1. The browser client communicates with the Express API exclusively through JSON over HTTP. Each request passes through the parsing and static-file middleware before reaching a route handler, which reads or writes the JSON data file. The same Express server also serves the four HTML pages, so a single process hosts the whole website.</p>
+<p class="center"><i>Figure 3.1: System architecture &mdash; Browser (HTML/CSS/JS) &harr; fetch/JSON &harr; Express (server.js) &harr; fs read/write &harr; tasks.json</i></p>
+
+<h3>3.5.2 Website Structure</h3>
+<p>The site consists of four pages sharing one stylesheet and one navigation bar, shown in Figure 3.2. The landing page introduces the product; app.html contains the working application; about.html documents the architecture; contact.html provides a message form. Navigation is a plain set of hyperlinks, so no client-side router is required.</p>
+<p class="center"><i>Figure 3.2: Website page structure &mdash; index.html, app.html, about.html, contact.html</i></p>
+
+<h3>3.5.3 Data Design</h3>
+<p>The store is an array of task objects inside tasks.json, described in Table 3.3. Because the file is written in its entirety after every mutation, no locking or query language is needed; the two helper functions <code>loadTasks()</code> and <code>saveTasks()</code> form the complete persistence layer and are the only code that would change if a database were adopted later.</p>
+<p><b>Table 3.3: Structure of a task record</b></p>
+<table>
+<tr><th>Field</th><th>Type</th><th>Description</th></tr>
+<tr><td>id</td><td>Integer</td><td>Unique identifier, monotonically increasing</td></tr>
+<tr><td>text</td><td>String</td><td>Task description, trimmed, non-empty</td></tr>
+<tr><td>done</td><td>Boolean</td><td>Completion state</td></tr>
+</table>
+<pre>Listing 3.1: Data file (tasks.json)
+[
+  {
+    "id": 1,
+    "text": "Finish report",
+    "done": true
+  },
+  {
+    "id": 2,
+    "text": "Call dentist",
+    "done": false
+  }
+]</pre>
+
+<h3>3.5.4 Request Flow</h3>
+<p>Figure 3.3 shows the sequence for a typical update. The user clicks a checkbox; the client sends <code>PUT /api/tasks/2</code> with a JSON body; the server parses the body, finds the task, applies the change, writes the file and returns the updated object with status 200; the client then re-reads the list and re-renders, so the interface always reflects the stored state.</p>
+<p class="center"><i>Figure 3.3: Request flow &mdash; click &rarr; fetch PUT &rarr; handler &rarr; saveTasks &rarr; response &rarr; refresh &rarr; render</i></p>
+
+<h3>3.5.5 API Design</h3>
+<p>The REST endpoints exposed by the server are listed in Table 3.4.</p>
+<p><b>Table 3.4: REST API endpoints</b></p>
+<table>
+<tr><th>Method</th><th>Endpoint</th><th>Description</th></tr>
+<tr><td>GET</td><td>/api/tasks</td><td>List all tasks (200)</td></tr>
+<tr><td>POST</td><td>/api/tasks</td><td>Create a task (201; 400 if text is empty)</td></tr>
+<tr><td>PUT</td><td>/api/tasks/:id</td><td>Update text and/or done (200; 404 if unknown id)</td></tr>
+<tr><td>DELETE</td><td>/api/tasks/:id</td><td>Delete a task (204; 404 if unknown id)</td></tr>
+<tr><td>GET</td><td>/*</td><td>Serve the website pages and assets</td></tr>
+</table>
+
+<h2>3.6 Methodology</h2>
+<p>An iterative and incremental process [8] was followed, in which each increment delivered a working vertical slice of the system. The work proceeded in the following order:</p>
+<ol>
+<li>Requirement analysis and definition of the REST API contract.</li>
+<li>Server foundation: middleware, task routes and JSON file persistence.</li>
+<li>Working front end: form, list rendering, checkbox, delete.</li>
+<li>Expansion: filters, search, inline editing, progress bar, clear-completed.</li>
+<li>Website shell: landing page, About page and contact page with shared navbar.</li>
+<li>Design refinement: glassmorphism theme, animations and responsive layout.</li>
+<li>Automated browser verification of every feature and bug fixing.</li>
+</ol>
+
+<h2>3.7 Implementation</h2>
+<p>This section describes the principal modules with representative code.</p>
+
+<h3>3.7.1 Server Setup and Middleware</h3>
+<p>The server entry point creates the Express application, attaches the two middleware lines and mounts the task routes. <code>express.json()</code> populates <code>req.body</code> for JSON requests, and <code>express.static(__dirname)</code> serves index.html, app.html, about.html, contact.html, style.css and app.js from the project folder.</p>
+<pre>Listing 3.2: Express entry point (server.js, abridged)
+const express = require('express');
+const fs = require('fs');
+const path = require('path');
+
+const app = express();
+const PORT = 3000;
+const DATA_FILE = path.join(__dirname, 'tasks.json');
+
+app.use(express.json());            // parse JSON request bodies
+app.use(express.static(__dirname)); // serve the website
+
+// ... task routes shown in Listings 3.4-3.6 ...
+
+app.listen(PORT, () =&gt;
+  console.log(`To-Do app running at http://localhost:${PORT}`));</pre>
+
+<h3>3.7.2 Persistence Layer</h3>
+<p>All storage goes through two functions. Loading reads and parses the file, returning an empty array if it does not yet exist. Saving writes the pretty-printed array. The next free id is derived from the current data, so ids remain unique across restarts.</p>
+<pre>Listing 3.3: File storage helpers (server.js)
+function loadTasks() {
+  if (!fs.existsSync(DATA_FILE)) return [];
+  return JSON.parse(fs.readFileSync(DATA_FILE, 'utf8'));
+}
+
+function saveTasks(tasks) {
+  fs.writeFileSync(DATA_FILE, JSON.stringify(tasks, null, 2));
+}
+
+let nextId = loadTasks().reduce((max, t) =&gt; Math.max(max, t.id), 0) + 1;</pre>
+
+<h3>3.7.3 Create, Read, Update and Delete Routes</h3>
+<p>The four handlers implement the full CRUD cycle. Creation validates that text is non-empty and answers 201; update accepts a boolean <code>done</code> and/or new text and answers 404 for an unknown id; deletion filters the array and answers 204 with no body. Status codes are used deliberately: 201 signals a created resource, 204 a successful deletion with no content, 400 a client error and 404 a missing resource.</p>
+<pre>Listing 3.4: Read and create (server.js, abridged)
+app.get('/api/tasks', (req, res) =&gt; {
+  res.json(loadTasks());
+});
+
+app.post('/api/tasks', (req, res) =&gt; {
+  const text = (req.body.text || '').trim();
+  if (!text) return res.status(400).json({ error: 'Task text is required' });
+
+  const task = { id: nextId++, text, done: false };
+  const tasks = loadTasks();
+  tasks.push(task);
+  saveTasks(tasks);
+  res.status(201).json(task);
+});</pre>
+<pre>Listing 3.5: Update (server.js, abridged)
+app.put('/api/tasks/:id', (req, res) =&gt; {
+  const tasks = loadTasks();
+  const task = tasks.find((t) =&gt; t.id === Number(req.params.id));
+  if (!task) return res.status(404).json({ error: 'Task not found' });
+
+  if (typeof req.body.done === 'boolean') task.done = req.body.done;
+  if (req.body.text !== undefined) {
+    const text = req.body.text.trim();
+    if (!text) return res.status(400).json({ error: 'Task text is required' });
+    task.text = text;
+  }
+  saveTasks(tasks);
+  res.json(task);
+});</pre>
+<pre>Listing 3.6: Delete (server.js, abridged)
+app.delete('/api/tasks/:id', (req, res) =&gt; {
+  const tasks = loadTasks();
+  const updated = tasks.filter((t) =&gt; t.id !== Number(req.params.id));
+  if (updated.length === tasks.length) {
+    return res.status(404).json({ error: 'Task not found' });
+  }
+  saveTasks(updated);
+  res.status(204).end();
+});</pre>
+
+<h3>3.7.4 Front-End Rendering and State</h3>
+<p>The client keeps two pieces of purely local state &mdash; the active filter and the search string &mdash; and re-renders from the server data on every change. Rendering builds each list item from scratch: a checkbox wired to the toggle action, a text span wired to inline editing, and a delete button. Filtering and searching happen on the client, so they are instant and cost no network traffic. The empty-state message adapts to whether the list is empty or merely unmatched by the search.</p>
+<pre>Listing 3.7: Data fetch and render (app.js, abridged)
+async function refresh() {
+  const res = await fetch(API);
+  const tasks = await res.json();
+
+  let shown = tasks;
+  if (filter === 'active') shown = shown.filter((t) =&gt; !t.done);
+  if (filter === 'done')   shown = shown.filter((t) =&gt; t.done);
+  if (search) {
+    const q = search.toLowerCase();
+    shown = shown.filter((t) =&gt; t.text.toLowerCase().includes(q));
+  }
+
+  render(shown, tasks);
+}</pre>
+
+<h3>3.7.5 Inline Editing</h3>
+<p>Double-clicking a task&rsquo;s text replaces the span with a text input pre-filled with the current value. Enter commits the change through <code>PUT /api/tasks/:id</code>, Escape cancels without a request, and blurring commits so a click elsewhere never loses work silently.</p>
+<pre>Listing 3.8: Inline editing (app.js, abridged)
+function startEdit(li, task) {
+  const span = li.querySelector('span');
+  const editBox = document.createElement('input');
+  editBox.type = 'text';
+  editBox.value = task.text;
+  li.replaceChild(editBox, span);
+  editBox.focus();
+
+  const commit = async () =&gt; {
+    const text = editBox.value.trim();
+    if (text &amp;&amp; text !== task.text) {
+      await fetch(`${API}/${task.id}`, {
+        method: 'PUT',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({ text }),
+      });
+    }
+    refresh();
+  };
+  editBox.onblur = commit;
+  editBox.onkeydown = (e) =&gt; {
+    if (e.key === 'Enter') editBox.blur();
+    if (e.key === 'Escape') { editBox.onblur = null; refresh(); }
+  };
+}</pre>
+
+<h3>3.7.6 Statistics and Bulk Clear</h3>
+<p>After every render the client computes the completion count, updates the summary line and sets the progress-bar width to the completed share. The clear-completed action deletes every completed task in parallel and hides itself when there is nothing to clear.</p>
+<pre>Listing 3.9: Statistics and clear completed (app.js, abridged)
+const done = all.filter((t) =&gt; t.done).length;
+summary.textContent = `${done} of ${all.length} tasks completed`;
+
+const pct = all.length ? Math.round((done / all.length) * 100) : 0;
+barFill.style.width = pct + '%';
+
+clearBtn.style.display = done ? 'inline-block' : 'none';
+
+async function clearCompleted() {
+  const res = await fetch(API);
+  const tasks = await res.json();
+  const doneTasks = tasks.filter((t) =&gt; t.done);
+  await Promise.all(
+    doneTasks.map((t) =&gt; fetch(`${API}/${t.id}`, { method: 'DELETE' }))
+  );
+  refresh();
+}</pre>
+
+<h3>3.7.7 Glassmorphism Theme</h3>
+<p>The dark theme in style.css is built from CSS custom properties for the background (#0f1220), translucent card surfaces, borders and accent colours. The glass effect combines a translucent background with <code>backdrop-filter: blur()</code>, thin semi-transparent borders and rounded corners; three fixed, blurred gradient orbs supply the coloured glow behind the glass. Animations (a rising entrance for cards and list items, hover lifts on buttons) are pure CSS keyframes, and the layout collapses to a single column on small screens through a media query.</p>
+<pre>Listing 3.10: Theme variables and glass card (style.css, abridged)
+:root {
+  --bg: #0f1220;
+  --card: rgba(255, 255, 255, 0.05);
+  --border: rgba(255, 255, 255, 0.1);
+  --accent: #7c5cff;
+  --accent-2: #4dd6ff;
+}
+
+.container {
+  background: var(--card);
+  border: 1px solid var(--border);
+  backdrop-filter: blur(18px);
+  border-radius: 24px;
+  box-shadow: 0 20px 60px rgba(0, 0, 0, 0.45);
+}</pre>
+
+<h3>3.7.8 Shared Navigation</h3>
+<p>All four pages share one sticky navigation bar defined by the same markup and stylesheet. The current page is highlighted with an <code>active</code> class, and the &ldquo;Open App&rdquo; button links directly to the application. Because the bar is plain HTML, no client-side routing library is needed.</p>
+
+<!-- ================= CHAPTER 4 ================= -->
+<h1>CHAPTER 4<br>RESULT &amp; DISCUSSION</h1>
+
+<h2>4.1 General</h2>
+<p>This chapter describes the environment and strategy used to test the To-Do Task Manager, summarises the verified behaviour and discusses the strengths and limitations of the system.</p>
+
+<h2>4.2 Experimental Setup</h2>
+<p><b>Table 4.1: Development and testing environment</b></p>
+<table>
+<tr><th>Component</th><th>Requirement / Tool</th></tr>
+<tr><td>Operating system</td><td>Windows (also runs on macOS and Linux)</td></tr>
+<tr><td>Runtime</td><td>Node.js 18 or later with npm</td></tr>
+<tr><td>API server</td><td>Express.js on port 3000</td></tr>
+<tr><td>Browsers</td><td>Current versions of Chrome, Edge and Firefox</td></tr>
+<tr><td>Test tools</td><td>Playwright-driven headless browser script; direct HTTP calls</td></tr>
+</table>
+
+<h2>4.3 Testing Strategy</h2>
+<p>Testing concentrated on two levels. At the API level, real HTTP requests were sent to the running server with PowerShell <code>Invoke-RestMethod</code> / <code>Invoke-WebRequest</code>, asserting on status codes and bodies, including the error paths (empty text, unknown id). At the interface level, an automated headless-browser script drove the actual page: it added tasks, toggled checkboxes, renamed a task through the inline editor, switched filters, typed search queries, clicked clear-completed and deleted the remaining tasks, asserting on the rendered summary, progress-bar width and empty-state messages after each step.</p>
+
+<h2>4.4 Test Results</h2>
+<p>Table 4.2 lists the cases covered and the behaviour the application is required to show. In each case the application responds with a controlled result rather than failing or corrupting data.</p>
+<p><b>Table 4.2: Test cases and required behaviour</b></p>
+<table>
+<tr><th>Test case</th><th>Input / scenario</th><th>Required behaviour</th><th>Result</th></tr>
+<tr><td>Add task</td><td>Submit non-empty text</td><td>201; task appears in list</td><td>Pass</td></tr>
+<tr><td>Empty task</td><td>Submit empty text</td><td>400; nothing stored</td><td>Pass</td></tr>
+<tr><td>Toggle done</td><td>Click a checkbox</td><td>200; summary and bar update</td><td>Pass</td></tr>
+<tr><td>Inline edit</td><td>Double-click text, Enter</td><td>200; new text stored and shown</td><td>Pass</td></tr>
+<tr><td>Filter Active</td><td>Click Active with mixed tasks</td><td>Only uncompleted tasks shown</td><td>Pass</td></tr>
+<tr><td>Filter Done</td><td>Click Done with mixed tasks</td><td>Only completed tasks shown</td><td>Pass</td></tr>
+<tr><td>Search hit</td><td>Type a matching word</td><td>Only matching tasks shown</td><td>Pass</td></tr>
+<tr><td>Search miss</td><td>Type a non-matching word</td><td>Empty-state message shown</td><td>Pass</td></tr>
+<tr><td>Clear completed</td><td>Click Clear completed</td><td>All done tasks removed; count updates</td><td>Pass</td></tr>
+<tr><td>Delete task</td><td>Click Delete</td><td>204; task removed from list</td><td>Pass</td></tr>
+<tr><td>Delete unknown id</td><td>DELETE /api/tasks/999</td><td>404 with error body</td><td>Pass</td></tr>
+<tr><td>Persistence</td><td>Refresh page / restart server</td><td>Tasks restored from tasks.json</td><td>Pass</td></tr>
+<tr><td>Console errors</td><td>Load all four pages</td><td>No JavaScript errors or 404s</td><td>Pass</td></tr>
+</table>
+
+<h2>4.5 User Interface Results</h2>
+<p>The interface renders correctly on all four pages, verified by screenshots: the landing page shows the hero, feature grid, how-it-works steps and call-to-action; the application page shows the toolbar, filters, task list and progress bar; the About page shows the architecture flow and API tables; the contact page shows the working form. The dark glassmorphism theme is consistent throughout, and the layout collapses cleanly to a single column on narrow screens.</p>
+
+<h2>4.6 Discussion</h2>
+<p>All eight objectives set in Section 3.2 were met. Every feature was driven through the real interface in a headless browser, and the API responds with correct status codes on both the happy path and the error paths. Keeping the filter and search state on the client makes interaction instant and leaves the server API small &mdash; four routes cover everything the interface needs.</p>
+<p>Some limitations remain. There is a single shared task list with no user accounts, so tasks are visible to anyone who can reach the server. The JSON store is read and written whole on each request, which is fine at personal scale but would not suit many concurrent writers. There are no due dates, priorities or notifications, and the contact form is front-end only. These are addressed in the future scope.</p>
+
+<!-- ================= CHAPTER 5 ================= -->
+<h1>CHAPTER 5<br>CONCLUSION &amp; FUTURE SCOPE</h1>
+
+<h2>5.1 Conclusion</h2>
+<p>This project designed and implemented the To-Do Task Manager, a full-stack web application for recording and organising daily tasks. The system combines a four-page vanilla-JavaScript website, an Express REST API and a JSON file data store, and it implements complete task CRUD, inline editing, live search, All/Active/Done filters, a progress bar, a bulk clear-completed action and a contact page in a responsive dark glassmorphism interface.</p>
+<p>The REST discipline of the back end &mdash; correct methods, meaningful status codes and JSON error bodies &mdash; and the isolation of storage behind two helper functions keep the design simple and expandable, and an automated browser test verified every feature end to end. The project also provided practical experience of the whole development life cycle of a modern web application.</p>
+
+<h2>5.2 Future Scope</h2>
+<ul>
+<li>User accounts with JWT authentication so each person has a private task list.</li>
+<li>Due dates, priorities and task categories with colour coding.</li>
+<li>Replacing the JSON file with PostgreSQL or MongoDB for multi-user scale.</li>
+<li>Drag-and-drop reordering and keyboard shortcuts.</li>
+<li>A progressive web app with offline support and push reminders.</li>
+<li>A working back end for the contact form with e-mail delivery.</li>
+<li>Docker-based deployment and a CI/CD pipeline with end-to-end tests.</li>
+</ul>
+
+<!-- ================= REFERENCES ================= -->
+<h1>REFERENCES</h1>
+<ol>
+<li>Fielding, R.T. (2000) <i>Architectural Styles and the Design of Network-based Software Architectures</i>. Doctoral Dissertation, University of California, Irvine.</li>
+<li>OpenJS Foundation. <i>Express &ndash; Node.js Web Application Framework</i>, from website https://expressjs.com/</li>
+<li>Node.js Foundation. <i>Node.js Documentation &ndash; File System (fs) module</i>, from website https://nodejs.org/api/fs.html</li>
+<li>MDN Web Docs. <i>Fetch API</i>, from website https://developer.mozilla.org/en-US/docs/Web/API/Fetch_API</li>
+<li>MDN Web Docs. <i>Document Object Model (DOM)</i>, from website https://developer.mozilla.org/en-US/docs/Web/API/Document_Object_Model</li>
+<li>MDN Web Docs. <i>Window.localStorage / Web Storage API</i>, from website https://developer.mozilla.org/en-US/docs/Web/API/Web_Storage_API</li>
+<li>Bootstrap Team. <i>Google Fonts &ndash; Inter</i>, from website https://fonts.google.com/specimen/Inter</li>
+<li>Pressman, R.S. and Maxim, B.R. (2019) <i>Software Engineering: A Practitioner&rsquo;s Approach</i>, 9th edn. McGraw-Hill, New York.</li>
+</ol>
+
+<!-- ================= APPENDIX A ================= -->
+<h1>APPENDIX A<br>INSTALLATION AND EXECUTION GUIDE</h1>
+
+<h3>A.1 Prerequisites</h3>
+<p>The application runs on Windows, macOS or Linux and needs Node.js 18 or later with npm and a current version of Chrome, Edge or Firefox (see Table 4.1). There is no database to install &mdash; the JSON data file is created automatically.</p>
+
+<h3>A.2 Configuration</h3>
+<p><b>Table A.1: Configuration of the server</b></p>
+<table>
+<tr><th>Setting</th><th>Purpose</th><th>Default</th></tr>
+<tr><td>PORT</td><td>Port the server listens on</td><td>3000</td></tr>
+<tr><td>DATA_FILE</td><td>Path of the JSON data file</td><td>tasks.json in the project folder</td></tr>
+</table>
+
+<h3>A.3 Running the Application</h3>
+<pre>Listing A.1: Commands to install and run the application
+# 1. Install dependencies (express only)
+npm install
+
+# 2. Start the server (http://localhost:3000)
+npm start
+
+# 3. Open the website in a browser
+#    Landing page:  http://localhost:3000
+#    Application:   http://localhost:3000/app.html
+#    About page:    http://localhost:3000/about.html
+#    Contact page:  http://localhost:3000/contact.html</pre>
+
+<h3>A.4 Verifying the Installation</h3>
+<p>A JSON response from <code>GET /api/tasks</code> (initially an empty array) confirms that the API is running. Then add a task in the application page to test the whole chain, and refresh the page to confirm the task persisted.</p>
+
+<!-- ================= APPENDIX B ================= -->
+<h1>APPENDIX B<br>SAMPLE API REQUESTS AND RESPONSES</h1>
+
+<h3>B.1 General</h3>
+<p>This appendix shows how the endpoints of Table 3.4 are called. All bodies are JSON and no authentication is required.</p>
+
+<h3>B.2 Example Requests</h3>
+<pre>Listing B.1: Example requests using curl
+# Create a task (201 -&gt; returns the stored task)
+curl -X POST http://localhost:3000/api/tasks \
+  -H "Content-Type: application/json" \
+  -d '{"text":"Finish report"}'
+
+# List all tasks (200 -&gt; returns the tasks array)
+curl http://localhost:3000/api/tasks
+
+# Mark task 1 as done (200 -&gt; returns the updated task)
+curl -X PUT http://localhost:3000/api/tasks/1 \
+  -H "Content-Type: application/json" \
+  -d '{"done":true}'
+
+# Rename task 1 (200 -&gt; returns the updated task)
+curl -X PUT http://localhost:3000/api/tasks/1 \
+  -H "Content-Type: application/json" \
+  -d '{"text":"Finish the report today"}'
+
+# Delete task 1 (204 -&gt; no body)
+curl -X DELETE http://localhost:3000/api/tasks/1</pre>
+
+<h3>B.3 Status Codes</h3>
+<p><b>Table B.1: HTTP status codes returned by the API</b></p>
+<table>
+<tr><th>Code</th><th>Meaning</th><th>Typical cause</th></tr>
+<tr><td>200 / 201</td><td>Success / created</td><td>Request valid; resource returned or stored</td></tr>
+<tr><td>400</td><td>Bad request</td><td>Empty or missing task text</td></tr>
+<tr><td>404</td><td>Not found</td><td>Task id does not exist</td></tr>
+<tr><td>204</td><td>No content</td><td>Successful deletion</td></tr>
+</table>
+
+<!-- ================= APPENDIX C ================= -->
+<h1>APPENDIX C<br>REQUIREMENTS TRACEABILITY</h1>
+
+<h3>C.1 General</h3>
+<p>Table C.1 links each functional requirement of Table 3.1 to the part of the system that implements it and to the way it was verified. Table C.2 links the objectives of Section 3.2 to the sections of this report where they are addressed.</p>
+
+<p><b>Table C.1: Traceability of functional requirements</b></p>
+<table>
+<tr><th>ID</th><th>Implemented by</th><th>Verification</th></tr>
+<tr><td>FR1</td><td>POST /api/tasks, addTask()</td><td>Add test; empty-text (400) test</td></tr>
+<tr><td>FR2</td><td>GET /api/tasks, refresh()/render()</td><td>Page load shows stored tasks</td></tr>
+<tr><td>FR3</td><td>PUT /api/tasks/:id, toggleTask()</td><td>Checkbox toggle test; summary and bar update</td></tr>
+<tr><td>FR4</td><td>PUT /api/tasks/:id, startEdit()</td><td>Inline-edit browser test</td></tr>
+<tr><td>FR5</td><td>DELETE /api/tasks/:id, deleteTask()</td><td>Delete test; unknown-id (404) test</td></tr>
+<tr><td>FR6</td><td>searchInput listener, client filter</td><td>Search hit and miss tests</td></tr>
+<tr><td>FR7</td><td>filterBar listener, client filter</td><td>Active and Done filter tests</td></tr>
+<tr><td>FR8</td><td>render() summary, barFill, empty</td><td>Progress-bar width assertion</td></tr>
+<tr><td>FR9</td><td>clearCompleted()</td><td>Clear-completed browser test</td></tr>
+<tr><td>FR10</td><td>loadTasks()/saveTasks()</td><td>Refresh and restart persistence test</td></tr>
+</table>
+
+<p><b>Table C.2: Traceability of project objectives</b></p>
+<table>
+<tr><th>Objective (Section 3.2)</th><th>Addressed in</th></tr>
+<tr><td>Multi-page full-stack web application</td><td>Sections 3.5 and 3.7</td></tr>
+<tr><td>RESTful API with correct HTTP semantics</td><td>Sections 3.5.5 and 3.7.3</td></tr>
+<tr><td>Complete task CRUD</td><td>Section 3.7.3</td></tr>
+<tr><td>Search and filtering</td><td>Section 3.7.4</td></tr>
+<tr><td>Progress bar and statistics</td><td>Section 3.7.6</td></tr>
+<tr><td>Reliable JSON persistence</td><td>Section 3.7.2</td></tr>
+<tr><td>Responsive glassmorphism interface</td><td>Sections 3.7.7 and 4.5</td></tr>
+<tr><td>Automated browser verification</td><td>Sections 4.3 and 4.4</td></tr>
+</table>
+
+</body>
+</html>

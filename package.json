@@ -1,0 +1,12 @@
+{
+  "name": "todo-fullstack",
+  "version": "1.0.0",
+  "description": "A full-stack To-Do app: Express REST API + vanilla JS frontend + JSON file storage",
+  "main": "server.js",
+  "scripts": {
+    "start": "node server.js"
+  },
+  "dependencies": {
+    "express": "^4.19.2"
+  }
+}

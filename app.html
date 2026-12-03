@@ -1,0 +1,61 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Simple To-Do Task Manager</title>
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><text y=%22.9em%22 font-size=%2290%22>📝</text></svg>" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <div class="orb orb-1"></div>
+  <div class="orb orb-2"></div>
+  <div class="orb orb-3"></div>
+
+  <nav class="navbar">
+    <a class="logo" href="index.html">📝 To<span>Do</span></a>
+    <ul class="nav-links">
+      <li><a href="index.html">Home</a></li>
+      <li><a href="app.html" class="active">The App</a></li>
+      <li><a href="about.html">About</a></li>
+      <li><a href="contact.html">Contact</a></li>
+    </ul>
+    <a href="app.html" class="nav-cta">Open App →</a>
+  </nav>
+
+  <main class="container">
+    <header>
+      <h1>📝 To-Do Task Manager</h1>
+      <p class="subtitle">Stay organized, one task at a time</p>
+    </header>
+
+    <form id="taskForm">
+      <input id="taskInput" type="text" placeholder="What needs to be done?" autocomplete="off" />
+      <button type="submit" title="Add task">＋</button>
+    </form>
+
+    <div class="toolbar">
+      <input id="searchInput" type="text" placeholder="🔍 Search tasks..." autocomplete="off" />
+      <div class="filters" id="filterBar">
+        <button type="button" data-filter="all" class="active">All</button>
+        <button type="button" data-filter="active">Active</button>
+        <button type="button" data-filter="done">Done</button>
+      </div>
+    </div>
+
+    <ul id="taskList"></ul>
+
+    <p class="empty" id="empty">No tasks yet — add your first one above ✨</p>
+
+    <footer>
+      <p id="summary"></p>
+      <div class="bar"><div class="bar-fill" id="barFill"></div></div>
+      <button type="button" id="clearDone" class="clear-btn">Clear completed</button>
+    </footer>
+  </main>
+
+  <script src="app.js"></script>
+</body>
+</html>
